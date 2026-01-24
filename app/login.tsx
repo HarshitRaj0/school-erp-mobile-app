@@ -2,15 +2,15 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  Image,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    Image,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -21,25 +21,55 @@ const ROLES = [
   { key: "admin", label: "Admin", icon: "settings-outline" },
 ];
 
+// Demo Credentials
+const DEMO_CREDENTIALS: Record<string, string> = {
+  "STU001": "password123",
+  "TEA001": "password456",
+  "PAR001": "password789",
+  "ADM001": "admin000",
+};
+
 export default function Login() {
   const router = useRouter();
 
   const [role, setRole] = useState("student");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const login = () => {
+    setError("");
+    
     if (!username || !password) {
-      alert("Please enter ID and password");
+      setError("Please enter ID and password");
+      return;
+    }
+
+    // Validate credentials
+    if (DEMO_CREDENTIALS[username] !== password) {
+      setError("Invalid username or password");
       return;
     }
 
     if (role === "student") {
-      router.replace("/student"); // ✅ FIXED
+      router.replace("/(tabs)");
       return;
     }
 
-    alert(`${role} panel coming soon`);
+    if (role === "teacher") {
+      router.replace("/teacher" as any);
+      return;
+    }
+
+    if (role === "parent") {
+      alert(`${role} panel coming soon`);
+      return;
+    }
+
+    if (role === "admin") {
+      alert(`${role} panel coming soon`);
+      return;
+    }
   };
 
   return (
@@ -108,6 +138,18 @@ export default function Login() {
               value={password}
               onChangeText={setPassword}
             />
+
+            {error ? (
+              <Text style={styles.errorText}>{error}</Text>
+            ) : (
+              <View>
+                <Text style={styles.demoText}>Demo Credentials:</Text>
+                <Text style={styles.demoCredText}>👤 Student: STU001 / password123</Text>
+                <Text style={styles.demoCredText}>👨‍🏫 Teacher: TEA001 / password456</Text>
+                <Text style={styles.demoCredText}>👨‍👩‍👧 Parent: PAR001 / password789</Text>
+                <Text style={styles.demoCredText}>⚙️ Admin: ADM001 / admin000</Text>
+              </View>
+            )}
 
             <TouchableOpacity style={styles.loginBtn} onPress={login}>
               <Text style={styles.loginText}>Login</Text>
@@ -182,6 +224,28 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 14,
     marginBottom: 12,
+  },
+
+  errorText: {
+    color: "#DC2626",
+    fontSize: 12,
+    marginBottom: 12,
+    fontWeight: "600",
+  },
+
+  demoText: {
+    color: "#0891B2",
+    fontSize: 12,
+    marginBottom: 8,
+    fontWeight: "700",
+  },
+
+  demoCredText: {
+    color: "#0891B2",
+    fontSize: 11,
+    marginBottom: 6,
+    fontWeight: "500",
+    fontStyle: "italic",
   },
 
   loginBtn: {

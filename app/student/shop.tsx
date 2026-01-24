@@ -1,13 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import {
-    FlatList,
-    Image,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  FlatList,
+  Image,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { useCart } from "../context/CartContext";
 
@@ -16,71 +16,61 @@ const PRODUCTS = [
     id: "shirt",
     name: "School Shirt",
     price: 450,
-    image:
-      "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop",
   },
   {
     id: "pant",
     name: "School Pant",
     price: 550,
-    image:
-      "https://images.unsplash.com/photo-1602810319127-bb8e9e76c1d5",
+    image: "https://images.unsplash.com/photo-1506629082632-130b1d1b6bdb?w=400&h=400&fit=crop",
   },
   {
     id: "shoes",
     name: "School Shoes",
     price: 1200,
-    image:
-      "https://images.unsplash.com/photo-1528701800489-20be3c17a24d",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop",
   },
   {
     id: "tie",
     name: "Tie",
     price: 150,
-    image:
-      "https://images.unsplash.com/photo-1620799139507-2a76f79f78ef",
+    image: "https://images.unsplash.com/photo-1519167471654-76ce0107ad1b?w=400&h=400&fit=crop",
   },
   {
     id: "socks",
     name: "Socks",
     price: 120,
-    image:
-      "https://images.unsplash.com/photo-1618354691249-bc7d91aa9e4d",
+    image: "https://images.unsplash.com/photo-1609042228844-22f7c07f89d9?w=400&h=400&fit=crop",
   },
   {
     id: "blazer",
     name: "Blazer",
     price: 1800,
-    image:
-      "https://images.unsplash.com/photo-1520974735194-8d42f0e50c0f",
+    image: "https://images.unsplash.com/photo-1539533057592-4516c98d7014?w=400&h=400&fit=crop",
   },
   {
     id: "sweater",
     name: "Sweater",
     price: 950,
-    image:
-      "https://images.unsplash.com/photo-1542060748-10c28b62716e",
+    image: "https://images.unsplash.com/photo-1516762714279-96763f0fff19?w=400&h=400&fit=crop",
   },
   {
     id: "ptshirt",
     name: "PT Shirt",
     price: 350,
-    image:
-      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f",
+    image: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400&h=400&fit=crop",
   },
   {
     id: "ptpant",
     name: "PT Pant",
     price: 400,
-    image:
-      "https://images.unsplash.com/photo-1588731234159-6c8f5e9b4c09",
+    image: "https://images.unsplash.com/photo-1541614121050-fcd73ceb5985?w=400&h=400&fit=crop",
   },
   {
     id: "ptshoes",
     name: "PT Shoes",
     price: 1100,
-    image:
-      "https://images.unsplash.com/photo-1600180758890-6b94519a8ba6",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop",
   },
 ];
 
